@@ -48,7 +48,7 @@ export default function DynamicPage({
         <p className="eyebrow">ABOUT</p>
         <h1>{page.title}</h1>
       </header>
-      <Markdown content={page.content_md} imageMeta={page.images} />
+      <Markdown content={page.content_md} imageMeta={page.images} showImageCaptions />
       <CommentSection targetType="page" targetId={page.id ?? 0} canComment />
     </article>
   );
