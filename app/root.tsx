@@ -97,6 +97,16 @@ export function HydrateFallback() {
   return <SiteLoader />;
 }
 
+export function links() {
+  return [
+    {
+      rel: "icon",
+      href: "/favicon.svg",
+      type: "image/svg+xml",
+    },
+  ];
+}
+
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="zh-CN">
@@ -542,7 +552,7 @@ export default function App({ loaderData }: Route.ComponentProps) {
   const version = versionText(config?.api_version);
   const themes = (config?.home?.themes ?? []) as unknown as ThemeBrief[];
   const title = config?.site.front_title || "守望者的麦田";
-  const iconHref = config?.site.icon_url || config?.site.logo_url || "";
+  const iconHref = config?.site.icon_url || config?.site.logo_url || "/favicon.svg";
   const year = new Date().getFullYear();
   const copyright = config?.site.copyright?.trim() || `© ${year} ${title}`;
   const policeRecord = config?.site.police_record?.trim() ?? "";
@@ -559,10 +569,6 @@ export default function App({ loaderData }: Route.ComponentProps) {
 
   useEffect(() => {
     const existing = document.querySelector('link[rel="icon"]');
-    if (!iconHref) {
-      existing?.parentNode?.removeChild(existing);
-      return;
-    }
     const link =
       (existing as HTMLLinkElement | null) ?? document.createElement("link");
     link.rel = "icon";

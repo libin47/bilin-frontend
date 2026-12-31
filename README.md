@@ -86,7 +86,7 @@ bilin-frontend/
 1. 准备目录与 Node 环境（推荐 Node 22+ / 24 LTS）：
 
 ```bash
-mkdir -p /srv/bilin/frontend
+mkdir -p /home/bilin/BilinSpace/bilin-frontend
 ```
 
 2. 基于 `.env.production` 构建（默认已配置 `VITE_API_BASE_URL=https://server.wind-watcher.cn` 与 `VITE_IMAGE_BASE_URL=https://image.wind-watcher.cn`）：
@@ -108,10 +108,10 @@ npm run build
 3. 同步静态文件：
 
 ```bash
-rsync -av --delete build/client/ /srv/bilin/frontend/
+rsync -av --delete build/client/ /home/bilin/BilinSpace/bilin-frontend/
 ```
 
-4. 由宿主机 Caddy 托管 `wind-watcher.cn` / `www.wind-watcher.cn`，静态根目录指向 `/srv/bilin/frontend`，并配置：
+4. 由宿主机 Caddy 托管 `wind-watcher.cn` / `www.wind-watcher.cn`，静态根目录指向 `/home/bilin/BilinSpace/bilin-frontend`，并配置：
 
 - `try_files {path} /index.html` 支持 SPA 路由回退；
 - `/api/*`、`/sitemap.xml`、`/robots.txt` 反代到 `127.0.0.1:5000`；
