@@ -1023,6 +1023,24 @@ a {
   text-align: center;
 }
 
+.markdown-body .img-layout figure.md-figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.markdown-body .img-layout img {
+  width: 100%;
+  margin: 0;
+}
+
+.markdown-body .img-layout figcaption {
+  margin-top: 6px;
+  padding: 0 2px;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
 /* 隐藏内容：||内容|| */
 .md-spoiler {
   display: inline;
@@ -7213,6 +7231,40 @@ a {
   letter-spacing: 0.08em;
   text-align: center;
   color: var(--bk-faint);
+}
+
+.book-content .img-layout {
+  align-items: start;
+  gap: 10px 8px;
+}
+
+.book-content .img-layout figure.book-figure {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.book-content .img-layout .book-figure-media {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  border-radius: 8px;
+}
+
+.book-content .img-layout .book-figure-media img {
+  width: 100%;
+  margin: 0;
+}
+
+.book-content .img-layout figcaption {
+  margin-top: 6px;
+  padding: 0 2px;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  overflow-wrap: anywhere;
 }
 
 /* 章标题与日期 */

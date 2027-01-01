@@ -305,6 +305,16 @@ function prepareContent(
       el.replaceWith(fragment);
     }
   }
+
+  // img-layout 内的图片嵌套在布局容器中，同样包装为 figure 以显示图注与 LQIP
+  root.querySelectorAll<HTMLImageElement>(".img-layout img").forEach((img) => {
+    if (img.closest("figure.book-figure")) return;
+    const parent = img.parentNode;
+    if (!parent) return;
+    const anchor = img.nextSibling;
+    const figure = makeFigure(img, metaOf(img));
+    parent.insertBefore(figure, anchor);
+  });
 }
 
 type TextEntry = { node: Text; start: number; end: number };
